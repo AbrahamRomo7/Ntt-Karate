@@ -1,0 +1,20 @@
+CONCLUSIONES Y ANÁLISIS DE RESULTADOS - AUTOMATIZACIÓN PETSTORE API
+
+1. IMPLEMENTACIÓN DE ARQUITECTURA DESACOPLADA
+Se logró una separación efectiva entre la lógica de las pruebas y la configuración del entorno mediante el uso de 'karate-config.js' y la lectura de variables de entorno (java.lang.System.getenv('URL_BASE')). Esta práctica es fundamental para la escalabilidad, permitiendo ejecutar los mismos scripts en diferentes infraestructuras sin modificar el código fuente.
+
+2. GARANTÍA DE ATOMICIDAD E INDEPENDENCIA
+La reestructuración del archivo 'users.feature' en cuatro escenarios distintos (Crear, Consultar, Actualizar y Filtrar) eliminó las dependencias críticas entre pruebas.
+
+3. OPTIMIZACIÓN MEDIANTE EJECUCIÓN PARALELA
+Se validó con éxito el uso del Runner paralelo de Karate, y la capacidad de ejecutar múltiples hilos simultáneamente redujo el tiempo de ejecución a aproximadamente 3.5 segundos para la suite completa. En un entorno profesional.
+
+4. ROBUSTEZ EN LA VALIDACIÓN DE DATOS (DATA-DRIVEN TESTING)
+La integración de archivos JSON externos ('mascotas.json') para gestionar los payloads permitió realizar aserciones profundas sobre el contenido de las respuestas.
+
+5. ANÁLISIS DE RESULTADOS FINALES
+El reporte final muestra una tasa de éxito del 100% (4 escenarios pasados de 4 ejecutados).
+- Escenario POST: Validó correctamente la persistencia inicial del recurso.
+- Escenario GET: Confirmó que el recurso es recuperable mediante su ID.
+- Escenario PUT: Verificó la capacidad de edición de atributos específicos (status: 'sold').
+- Escenario GET (Filter): Validó la lógica de filtrado por estados en la base de datos de la API.
