@@ -1,0 +1,18 @@
+{
+  "nuevaMascota": {
+    "id": 98765,
+    "category": { "id": 1, "name": "perros" },
+    "name": "Rex",
+    "photoUrls": ["https://ejemplo.com/foto.jpg"],
+    "tags": [{ "id": 1, "name": "entrenado" }],
+    "status": "available"
+  },
+  "mascotaActualizada": {
+    "id": 98765,
+    "category": { "id": 1, "name": "perros" },
+    "name": "Rex Senior",
+    "photoUrls": ["https://ejemplo.com/foto.jpg"],
+    "tags": [{ "id": 1, "name": "entrenado" }],
+    "status": "sold"
+  }
+}

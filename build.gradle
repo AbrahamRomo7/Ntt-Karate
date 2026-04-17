@@ -10,11 +10,24 @@ repositories {
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'com.intuit.karate:karate-junit5:1.4.1'
+    testImplementation 'ch.qos.logback:logback-classic:1.2.11'
 }
 
 test {
     useJUnitPlatform()
+    systemProperty "URL_BASE", System.getProperty("URL_BASE")
+
+    testLogging {
+        showStandardStreams = true
+    }
+}
+
+sourceSets {
+    test {
+        resources {
+            srcDir 'src/test/java'
+            exclude '**/*.java'
+        }
+    }
 }
